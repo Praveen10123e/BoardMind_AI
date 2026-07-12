@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --font-primary: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* BoardMind AI Brand Colors */
+  --bm-primary:       #6366f1;   /* indigo-500 */
+  --bm-primary-glow:  #818cf8;   /* indigo-400 */
+  --bm-accent:        #8b5cf6;   /* violet-500 */
+  --bm-accent-glow:   #a78bfa;   /* violet-400 */
+  --bm-emerald:       #10b981;
+  --bm-amber:         #f59e0b;
+  --bm-red:           #ef4444;
+
+  /* Surfaces */
+  --surface-0:  #09090b;  /* bg-zinc-950 */
+  --surface-1:  #0f0f12;  /* card base */
+  --surface-2:  #18181b;  /* bg-zinc-900 */
+  --surface-3:  #27272a;  /* bg-zinc-800 */
+  --border:     rgba(63, 63, 70, 0.6); /* zinc-700/60 */
+  --border-subtle: rgba(39, 39, 42, 0.8);
+}
+
+/* ── Global Reset & Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--surface-0);
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #3f3f46; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+/* ── Glassmorphism Utilities ───────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(9, 9, 11, 0.75);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(63, 63, 70, 0.5);
+}
+
+.glass-card {
+  background: rgba(15, 15, 18, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+  border-radius: 1.5rem;
+}
+
+/* ── Gradient Backgrounds ──────────────────────────────────────────────── */
+.bg-mesh {
+  background-image:
+    radial-gradient(at 20% 50%, rgba(99,102,241,0.12) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(139,92,246,0.10) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(16,185,129,0.06) 0px, transparent 50%);
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, var(--bm-primary), var(--bm-accent));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--bm-primary-glow), var(--bm-accent-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effects ──────────────────────────────────────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.4),
+              0 0 80px -20px rgba(99, 102, 241, 0.2);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.4),
+              0 0 80px -20px rgba(139, 92, 246, 0.2);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.4);
+}
+
+/* ── Keyframe Animations ───────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(99,102,241,0.3); }
+  50%       { opacity: 0.7; box-shadow: 0 0 40px rgba(99,102,241,0.6); }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes draw-arrow {
+  from { stroke-dashoffset: 200; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes ping-soft {
+  75%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ── Animation Classes ─────────────────────────────────────────────────── */
+.animate-float        { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow   { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-gradient     { animation: gradient-shift 4s ease infinite; background-size: 200% 200%; }
+.animate-slide-up     { animation: slide-up 0.4s ease forwards; }
+.animate-slide-right  { animation: slide-in-right 0.35s ease forwards; }
+.animate-scale-in     { animation: scale-in 0.3s ease forwards; }
+.animate-shimmer      { animation: shimmer 2s linear infinite; background-size: 200% 100%; }
+.animate-spin-slow    { animation: spin-slow 3s linear infinite; }
+.animate-draw-arrow   { stroke-dasharray: 200; animation: draw-arrow 0.5s ease forwards; }
+
+/* ── Chess Board Overlay ───────────────────────────────────────────────── */
+.board-grid-overlay {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.board-grid-overlay > div {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.2s;
+}
+
+/* ── Evaluation Bar ────────────────────────────────────────────────────── */
+.eval-bar-white { transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.eval-bar-black { transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── Loading Skeleton ──────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #18181b 25%, #27272a 50%, #18181b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
+
+/* ── Interactive Button Effects ────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--bm-primary), var(--bm-accent));
+  border: none;
+  color: white;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bm-accent), var(--bm-primary));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ── Nav Active Indicator ──────────────────────────────────────────────── */
+.nav-active {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: var(--bm-primary-glow);
+}
+
+/* ── Camera Feed Styles ────────────────────────────────────────────────── */
+.camera-overlay-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  pointer-events: none;
+}
+
+/* ── Move Arrow SVG ────────────────────────────────────────────────────── */
+.move-arrow {
+  stroke-dasharray: 200;
+  animation: draw-arrow 0.5s ease forwards;
+}
+
+/* ── Quality Badge Colors ──────────────────────────────────────────────── */
+.quality-excellent  { color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
+.quality-acceptable { color: #f59e0b; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+.quality-blurry     { color: #ef4444; border-color: rgba(239,68,68,0.3);  background: rgba(239,68,68,0.08); }
+.quality-dark       { color: #8b5cf6; border-color: rgba(139,92,246,0.3); background: rgba(139,92,246,0.08); }
+.quality-overexposed { color: #f59e0b; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+
+/* ── Tooltip ───────────────────────────────────────────────────────────── */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  color: #d4d4d8;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 100;
+}
+.tooltip:hover::after { opacity: 1; }
+
+/* ── Focus ring ────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--bm-primary);
+  outline-offset: 2px;
+}
+
+/* ── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(99, 102, 241, 0.3);
+  color: white;
+}
