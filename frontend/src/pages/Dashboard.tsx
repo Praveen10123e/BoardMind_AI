@@ -693,16 +693,30 @@ export default function Dashboard({ defaultTab = 'camera' }: { defaultTab?: 'upl
                   const bm = analysisResult.analysis?.best_move;
                   if (!bm || bm === 'None' || bm.length < 4) return null;
 
-                  // Step 3: Validate the move is legal in the CURRENT board state
-                  // (board may differ from analysis position — silently skip arrow, don't show error)
+                  // Step 3: Validate the move against the analysis FEN (what Stockfish saw),
+                  // NOT game.fen() — these can be out of sync by one render cycle causing
+                  // arrows to intermittently disappear.
+                  const from = bm.slice(0, 2);
+                  const to = bm.slice(2, 4);
                   let isLegal = false;
                   try {
-                    const from = bm.slice(0, 2);
-                    const to = bm.slice(2, 4);
-                    isLegal = (game.moves({ verbose: true }) as any[]).some((m: any) => m.from === from && m.to === to);
+                    // Primary: check against the FEN Stockfish actually analyzed
+                    const analysisFen = analysisResult.fen;
+                    if (analysisFen) {
+                      const analysisChess = new Chess(analysisFen);
+                      isLegal = (analysisChess.moves({ verbose: true }) as any[]).some(
+                        (m: any) => m.from === from && m.to === to
+                      );
+                    }
+                    // Fallback: check against current game state
+                    if (!isLegal) {
+                      isLegal = (game.moves({ verbose: true }) as any[]).some(
+                        (m: any) => m.from === from && m.to === to
+                      );
+                    }
                   } catch {}
 
-                  if (!isLegal) return null; // Board state changed — just hide arrow silently
+                  if (!isLegal) return null; // Truly invalid move — hide arrow silently
 
                   // Step 4: Draw the arrow
                   return (
