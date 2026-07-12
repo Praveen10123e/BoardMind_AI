@@ -7,19 +7,20 @@
 ## 📋 Table of Contents
 
 1. [What Is BoardMind AI?](#what-is-boardmind-ai)
-2. [How It Works — Full Pipeline](#how-it-works--full-pipeline)
-3. [Tech Stack](#tech-stack)
-4. [Project Structure](#project-structure)
-5. [Getting Started](#getting-started)
+2. [⬇️ Required Downloads](#️-required-downloads)
+3. [How It Works — Full Pipeline](#how-it-works--full-pipeline)
+4. [Tech Stack](#tech-stack)
+5. [Project Structure](#project-structure)
+6. [Getting Started](#getting-started)
    - [Prerequisites](#prerequisites)
    - [Step 1 — Database Setup](#step-1--database-setup)
    - [Step 2 — Backend Setup](#step-2--backend-setup)
    - [Step 3 — Frontend Setup](#step-3--frontend-setup)
-6. [Running the App](#running-the-app)
-7. [API Reference](#api-reference)
-8. [Test Login Credentials](#test-login-credentials)
-9. [YOLO Model Setup](#yolo-model-setup)
-10. [Developer Notes and Robustness](#developer-notes-and-robustness)
+7. [Running the App](#running-the-app)
+8. [API Reference](#api-reference)
+9. [Test Login Credentials](#test-login-credentials)
+10. [YOLO Model Setup](#yolo-model-setup)
+11. [Developer Notes and Robustness](#developer-notes-and-robustness)
 
 ---
 
@@ -34,6 +35,55 @@
 - 📡 **Stream live analysis** over WebSocket for real-time camera feeds
 - 🕹️ **Track game sessions** — record move history, detect checkmate/stalemate, and store results
 - 💾 **Persist scan history** — every analyzed position is saved to a database for later review
+
+---
+
+## ⬇️ Required Downloads
+
+> [!IMPORTANT]
+> The following large binary files are **NOT included in this repository** (they exceed GitHub's 100 MB file size limit). You must download them manually and place them in the correct directories before running the app.
+
+### 1. 🔥 Stockfish Chess Engine (Required)
+
+| | |
+|---|---|
+| **Download page** | https://stockfishchess.org/download/ |
+| **Place at** | `backend/stockfish/stockfish-windows-x86-64.exe` |
+| **File size** | ~108 MB |
+
+```bash
+# After downloading, place it here:
+BoardMind_AI/
+└── backend/
+    └── stockfish/
+        └── stockfish-windows-x86-64.exe   ← put it here
+```
+
+> **Mac/Linux users:** Download the appropriate binary and rename it to `stockfish`, then place it in `backend/stockfish/`. Update the path in `backend/engine/stockfish_engine.py` if needed.
+
+---
+
+### 2. 🤖 YOLO Chess Model Weights (Optional — Auto-downloads)
+
+The app will **automatically download** a community chess model from Hugging Face on first run. However, if you have a custom-trained model:
+
+| | |
+|---|---|
+| **Auto-download** | ✅ Happens automatically on first `uvicorn` startup |
+| **Hugging Face model** | [`foduucom/stockfish-full-chess-board`](https://huggingface.co/foduucom/stockfish-full-chess-board) |
+| **Custom weights** | Place your `best.pt` at `backend/weights/best.pt` |
+| **File size** | ~6 MB (Hugging Face) / varies (custom) |
+
+```bash
+# If using custom trained weights, place here:
+BoardMind_AI/
+└── backend/
+    └── weights/
+        └── best.pt   ← your trained YOLOv8 chess model
+```
+
+> [!TIP]
+> If you have a custom trained `best.pt`, you can share it via [Google Drive](https://drive.google.com) or [Hugging Face Hub](https://huggingface.co/new) and link it here for collaborators.
 
 ---
 
@@ -279,16 +329,22 @@ pip install -r requirements.txt
 
 #### 2c. Set up Stockfish (Chess Engine)
 
-1. Download from **https://stockfishchess.org/download/**
-2. Place the binary at `backend/stockfish/stockfish-windows-x86-64.exe` (Windows)
-   - Mac/Linux: rename to `stockfish` and place in the same folder
-3. If you use a different filename, update the path in `backend/engine/stockfish_engine.py`
+> [!IMPORTANT]
+> Stockfish is NOT included in this repo (108 MB — exceeds GitHub's limit). Download it manually.
+
+1. Go to **https://stockfishchess.org/download/**
+2. Download the Windows/Mac/Linux binary for your OS
+3. Place the binary at:
+   - **Windows:** `backend/stockfish/stockfish-windows-x86-64.exe`
+   - **Mac/Linux:** `backend/stockfish/stockfish` (rename and make executable: `chmod +x stockfish`)
+4. If you use a different filename, update the path in `backend/engine/stockfish_engine.py`
 
 #### 2d. YOLO Model (Auto or Manual)
 
-**Automatic (recommended):** Just start the backend. It downloads a community chess model from Hugging Face automatically on first run.
+> [!TIP]
+> **Automatic (recommended):** Just start the backend — it will automatically download a community chess model from [Hugging Face](https://huggingface.co/foduucom/stockfish-full-chess-board) on first run. No action needed.
 
-**Manual:** Place your trained weights at `backend/weights/best.pt`.
+**Manual (custom trained weights):** Place your trained weights at `backend/weights/best.pt`.
 
 #### 2e. Start the backend server
 
