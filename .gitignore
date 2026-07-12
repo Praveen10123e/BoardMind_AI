@@ -1,3 +1,12 @@
+# === Large Binary Files (exceed GitHub 100MB limit) ===
+backend/stockfish/*.exe
+backend/stockfish/*.bin
+backend/weights/*.pt
+backend/weights/*.onnx
+*.pt
+*.onnx
+yolov8*.pt
+
 # === Python / Backend ===
 __pycache__/
 *.py[cod]
@@ -12,6 +21,7 @@ build/
 .venv
 venv/
 env/
+backend/venv/
 *.log
 *.sqlite3
 *.db
