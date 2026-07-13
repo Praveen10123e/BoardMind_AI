@@ -3,6 +3,11 @@
 > **AI-powered chess analysis platform** — Point a camera at any physical chessboard and get instant Stockfish engine analysis, real-time piece detection, and move suggestions powered by Computer Vision and YOLOv8.
 
 ---
+## Team Members
+
+- Praveen J
+- Angesh Karthik S
+- Member 3
 
 ## 📋 Table of Contents
 
