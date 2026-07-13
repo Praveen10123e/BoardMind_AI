@@ -7,7 +7,7 @@
 
 - Praveen J
 - Angesh Karthik S
-- Member 3
+- Dhanush M
 
 ## 📋 Table of Contents
 
